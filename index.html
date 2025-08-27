@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dark Mode Calculator</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(0deg, black, #3333);
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .calculator {
+      background: linear-gradient(180deg, #3333, black);
+      padding: 25px;
+      border-radius: 25px;
+      box-shadow: 15px 15px 30px #0d0d0d, -15px -15px 30px #2a2a2a;
+      width: 320px;
+    }
+
+    .display {
+      width: 100%;
+      height: 60px;
+      font-size: 26px;
+      padding: 10px 15px;
+      border: none;
+      background: #2e2e2e;
+      color: #ffffff;
+      margin-bottom: 25px;
+      text-align: right;
+      border-radius: 15px;
+      box-shadow: inset 5px 5px 10px #191919, inset -5px -5px 10px #3a3a3a;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+    }
+
+    button {
+      padding: 18px;
+      font-size: 20px;
+      border: none;
+      border-radius: 15px;
+      cursor: pointer;
+      background: linear-gradient(180deg, black, #333);
+      color: white;
+      box-shadow: 5px 5px 15px #141414, -5px -5px 15px blue;
+      transition: transform 0.1s ease;
+    }
+
+    button:active {
+      transform: scale(0.95);
+      box-shadow: inset 3px 3px 7px #191919, inset -3px -3px 7px #3a3a3a;
+    }
+
+    .equal {
+      background-color: #009688;
+      color: white;
+      box-shadow: 5px 5px 15px #00675b, -5px -5px 15px #00ffe0;
+    }
+
+    .clear {
+      background-color: #e53935;
+      color: white;
+      box-shadow: 5px 5px 15px #a02725, -5px -5px 15px #ff6e6b;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="calculator">
+    <input type="text" class="display" id="display" disabled />
+    <div class="buttons">
+      <button onclick="backspace()" class="clear">C</button> <!-- Oxirgi belgini o'chiradi -->
+      <button onclick="sqrt()">√</button>
+      <button onclick="append('^')">^</button>
+      <button onclick="append('/')">÷</button>
+
+      <button onclick="append('7')">7</button>
+      <button onclick="append('8')">8</button>
+      <button onclick="append('9')">9</button>
+      <button onclick="append('*')">×</button>
+
+      <button onclick="append('4')">4</button>
+      <button onclick="append('5')">5</button>
+      <button onclick="append('6')">6</button>
+      <button onclick="append('-')">−</button>
+
+      <button onclick="append('1')">1</button>
+      <button onclick="append('2')">2</button>
+      <button onclick="append('3')">3</button>
+      <button onclick="append('+')">+</button>
+
+      <button onclick="percent()">%</button>
+      <button onclick="append('0')">0</button>
+      <button onclick="append('.')">.</button>
+      <button onclick="calculate()" class="equal">=</button>
+
+    </div>
+  </div>
+
+  <script>
+    const display = document.getElementById("display");
+
+    function append(value) {
+      display.value += value;
+    }
+
+    function backspace() {
+      display.value = display.value.slice(0, -1);
+    }
+
+    function sqrt() {
+      try {
+        const val = parseFloat(display.value);
+        if (val >= 0) {
+          display.value = Math.sqrt(val);
+        } else {
+          display.value = "Error";
+        }
+      } catch {
+        display.value = "Error";
+      }
+    }
+
+    function calculate() {
+      try {
+        let expr = display.value;
+        if (expr.includes("^")) {
+          const [base, exponent] = expr.split("^");
+          const result = Math.pow(parseFloat(base), parseFloat(exponent));
+          display.value = result;
+        } else {
+          display.value = eval(expr);
+        }
+      } catch {
+        display.value = "Error";
+      }
+    }
+
+    function percent() {
+      try {
+        const val = parseFloat(display.value);
+        display.value = val / 100;
+      } catch {
+        display.value = "Error";
+      }
+    }
+  </script>
+
+</body>
+</html>
